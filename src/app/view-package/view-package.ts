@@ -1,4 +1,4 @@
-import { Component, inject, computed, signal } from '@angular/core';
+import { Component, inject, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -58,14 +58,14 @@ import {
           <div class="text-text-muted text-sm mb-1">Latest Version</div>
           <div class="text-2xl font-bold">{{ latestVersion()?.version || 'N/A' }}</div>
           <div class="text-text-muted text-sm">
-            {{ latestVersion()?.releaseDate | date : 'mediumDate' }}
+            {{ $safeNavigationMigration(latestVersion()?.releaseDate) | date : 'mediumDate' }}
           </div>
         </div>
 
         <div class="card">
           <div class="text-text-muted text-sm mb-1">Status</div>
           <span [class]="getStatusBadgeClass(latestVersion()?.status || 'unknown')" class="text-sm">
-            {{ latestVersion()?.status | titlecase }}
+            {{ $safeNavigationMigration(latestVersion()?.status) | titlecase }}
           </span>
         </div>
 
@@ -210,6 +210,7 @@ import {
     />
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .container {

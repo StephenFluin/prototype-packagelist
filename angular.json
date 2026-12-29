@@ -61,6 +61,13 @@
             "outputMode": "server",
             "ssr": {
               "entry": "src/server.ts"
+            },
+            "security": {
+              "allowedHosts": [
+                "packagelist.proto.fluin.io",
+                "prototype-packagelist--prototype-packagelist.us-central1.hosted.app",
+                "localhost"
+              ]
             }
           },
           "configurations": {
